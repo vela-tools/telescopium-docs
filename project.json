@@ -1,0 +1,40 @@
+{
+  "project": {
+    "name": "Telescopium",
+    "slug": "telescopium",
+    "kind": "NGSI-LD entity browser",
+    "headline": "An entity browser for NGSI-LD context brokers.",
+    "tagline": "Browse, filter and query the entities of any broker from your browser.",
+    "description": "Telescopium is a web application for reading the entities of an NGSI-LD context broker. It builds queries from a form, shows the matching entities in a grid with their attributes and raw JSON-LD, and saves queries on the broker. It has no backend and no database, and the only thing it writes to a broker is its saved queries.",
+    "features": ["Query builder", "Entity grid", "Saved queries", "No backend"],
+    "keywords": ["NGSI-LD entities", "NGSI-LD queries", "query builder", "smart city"],
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "programmingLanguage": "TypeScript",
+    "productPage": "https://velacontext.com"
+  },
+  "landing": {
+    "bannerAlt": "Wind farm, industrial site, city centre and residential district drawn as connected isometric tiles, the places whose context data Telescopium reads from a broker",
+    "scope": "Telescopium reads the entities on the broker you choose: the broker answers the queries, and Telescopium keeps no copy of the data and changes nothing but its own saved queries.",
+    "notice": "Beta, tested against Scorpio only, with no logins of its own. Read the [known limitations](/docs/known-limitations) first.",
+    "sovereignty": {
+      "lead": "Telescopium keeps nothing of its own: your entities stay on your broker, and so do the queries you save.",
+      "standard": "Telescopium is an NGSI-LD client that sends standard ETSI NGSI-LD queries and saves its queries as ordinary NGSI-LD entities, so any NGSI-LD tool can read, change or remove them.",
+      "configLabel": "Your broker, your browser",
+      "config": "Saved queries live on your broker as TelescopiumQuery entities, and the list of brokers lives in your browser. Queries go straight from the browser to the broker."
+    },
+    "editions": "Telescopium is open core. The FOSS edition is complete on its own: it browses, filters and queries the entities of your brokers and saves queries on them without a licence key or account, and everything released in it stays in it. Pro adds a commercial licence, priority support and an SLA, and Hub runs Telescopium fully managed as part of Vela Context Data Hub."
+  },
+  "readme": {
+    "whatItIs": "the web application that browses, filters and queries the entities of NGSI-LD context brokers",
+    "scope": "The pages cover getting started, running Telescopium and the known limitations. Telescopium implements NGSI-LD v1.9.1 (ETSI GS CIM 009).",
+    "standardBadge": "<img alt=\"ngsi-ld v1.9.1\" src=\"https://img.shields.io/badge/NGSI--LD-v1.9.1-orange\">"
+  },
+  "issues": {
+    "bugExamples": "A query sent wrong",
+    "goalInputs": "the query"
+  },
+  "docs": {
+    "firstVersion": "1.0.0-beta.1"
+  }
+}

@@ -1,0 +1,40 @@
+---
+slug: /
+title: "Telescopium documentation"
+sidebar_label: "Overview"
+sidebar_position: 0
+description: "What Telescopium is, how it works with an NGSI-LD context broker, and where to start reading"
+keywords: ["NGSI-LD", "NGSI-LD entity browser", "entities", "queries", "documentation"]
+---
+
+import DeploymentShape from '@site/src/components/DeploymentShape';
+
+# Telescopium documentation
+
+Telescopium is a web application for reading the entities of an NGSI-LD context broker. You pick entity types, add conditions such as `pm10 > 50`, limit the search to an area, and Telescopium sends the query to the broker and shows the matching entities in a grid. Selecting an entity shows its attributes, with their units, sub-attributes and instances, and its raw JSON-LD.
+
+![Telescopium connected to a local Scorpio broker: entity types, the query builder and saved queries on the left, the matching entities in a grid, and the details panel below](./assets/telescopium.png)
+
+:::warning[Beta]
+
+Telescopium is in beta and has not been independently audited. It has been tested against the Scorpio broker only, and it has no logins of its own. Read the [known limitations](known-limitations.md) before you rely on it.
+
+:::
+
+## How Telescopium works
+
+<DeploymentShape />
+
+Telescopium runs entirely in the browser. The container image serves the application files, plus a small `/config.json` that tells Telescopium which broker to open by default. It has no backend and no database, and it keeps no copy of the context data.
+
+The browser talks to the brokers you add directly, over the NGSI-LD API. It reads entity types and entities, and it sends every query straight to the broker, which does the filtering and the paging. The list of brokers is kept in the browser, so each person using Telescopium has their own.
+
+Queries you save are stored on the broker itself, as entities of their own, so everyone using the same broker sees them. Saved queries are the only thing Telescopium writes to a broker.
+
+## Where to start
+
+- [Getting started](getting-started.md) runs Telescopium with a local broker and demo data, and takes you from an empty broker to a first saved query.
+- [Deployment](deployment.md) covers the container image, its configuration, and what the broker and the network need.
+- The guides explain each part of the application: [brokers](guides/brokers.md), [the query builder](guides/query-builder.md), [results and entity details](guides/results.md) and [saved queries](guides/saved-queries.md).
+- The reference lists the [NGSI-LD query parameters and attribute types](reference/ngsi-ld-support.md) Telescopium supports, and [what Scorpio does differently](reference/broker-compatibility.md) from the specification.
+- [Known limitations](known-limitations.md) and the [roadmap](roadmap.md) say what this release does not do yet, and what comes next.
